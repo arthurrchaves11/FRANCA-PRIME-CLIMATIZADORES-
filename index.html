@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franca Prime Climatizadores | Climatização Evaporativa Industrial</title>
+
+<!-- =========================
+     ESTILOS GERAIS
+========================= -->
+<style>
+:root{
+  --azul-base:#1e4fd8;
+  --azul-destaque:#14c6ff;
+  --cinza-claro:#f5f8ff;
+  --cinza-texto:#444;
+  --radius:14px;
+  --sombra:0 12px 30px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,Roboto,Arial,sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f4f7ff,#ffffff);
+  color:var(--cinza-texto);
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+  background:#fff;
+  box-shadow:var(--sombra);
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.nav{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  color:var(--azul-base);
+}
+
+.menu{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.menu a{
+  text-decoration:none;
+  color:var(--cinza-texto);
+  font-weight:600;
+  font-size:14px;
+}
+
+.menu a:hover{color:var(--azul-base)}
+
+.btn{
+  background:linear-gradient(135deg,var(--azul-base),var(--azul-destaque));
+  padding:10px 18px;
+  border-radius:999px;
+  color:#fff !important;
+  font-weight:700;
+  font-size:14px;
+  box-shadow:0 5px 18px rgba(20,198,255,.35);
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:80px 18px;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:42px;
+  margin:0 0 12px;
+  color:var(--azul-base);
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.6;
+  margin-bottom:24px;
+}
+
+.hero .cta{
+  display:inline-block;
+  padding:14px 26px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--azul-base),var(--azul-destaque));
+  color:#fff;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 10px 30px rgba(20,198,255,.35);
+}
+
+.hero .mock{
+  background:linear-gradient(135deg,#eaf2ff,#ffffff);
+  border-radius:var(--radius);
+  height:260px;
+  box-shadow:var(--sombra);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--azul-base);
+  font-weight:800;
+  font-size:18px;
+}
+
+/* =========================
+   SOBRE
+========================= */
+.sobre{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--sombra);
+  padding:50px 30px;
+}
+
+.sobre h2{text-align:center;color:var(--azul-base)}
+
+.diferenciais{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:30px;
+}
+
+.dif{
+  background:#f0f6ff;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:600;
+  color:var(--azul-base);
+}
+
+/* =========================
+   MODELOS
+========================= */
+.modelos{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--sombra);
+  padding:26px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{transform:translateY(-6px)}
+
+.card h3{color:var(--azul-base)}
+
+.card ul{
+  list-style:none;
+  padding:0;
+  margin:18px 0;
+}
+
+.card li{margin:6px 0}
+
+.card a{
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--azul-base),var(--azul-destaque));
+  color:#fff;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* =========================
+   CALCULADORA
+========================= */
+.calc{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--sombra);
+  padding:40px 26px;
+}
+
+.calc h2{text-align:center;color:var(--azul-base)}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+
+.campo label{
+  font-weight:700;
+  font-size:14px;
+}
+
+.campo input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #dce2f0;
+}
+
+.resultado{
+  margin-top:28px;
+  background:linear-gradient(135deg,#f6fbff,#ffffff);
+  border-radius:var(--radius);
+  box-shadow:var(--sombra);
+  padding:22px;
+  text-align:center;
+  display:none;
+  animation:fade .4s ease;
+}
+
+.resultado strong{color:var(--azul-base)}
+
+.modelo{
+  font-size:24px;
+  font-weight:900;
+  margin:12px 0;
+  color:var(--azul-base);
+}
+
+.whats{
+  display:inline-block;
+  margin-top:14px;
+  padding:12px 26px;
+  background:linear-gradient(135deg,#00d26a,#00b85c);
+  color:#fff;
+  border-radius:999px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* =========================
+   CTA FINAL
+========================= */
+.cta-final{
+  background:linear-gradient(135deg,var(--azul-base),var(--azul-destaque));
+  color:#fff;
+  text-align:center;
+  border-radius:var(--radius);
+  box-shadow:var(--sombra);
+  padding:60px 24px;
+}
+
+.cta-final h2{margin:0 0 12px}
+
+.cta-final a{
+  display:inline-block;
+  margin-top:12px;
+  padding:14px 30px;
+  border-radius:999px;
+  background:#00d26a;
+  color:#fff;
+  font-weight:900;
+  text-decoration:none;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .modelos{grid-template-columns:1fr}
+  .diferenciais{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+<header>
+  <div class="nav">
+    <div class="logo">FRANCA PRIME</div>
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#contato" class="btn">Solicitar Orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<!-- =========================
+     HERO
+========================= -->
+<section id="inicio" class="hero">
+  <div>
+    <h1>Climatização Industrial com Alta Eficiência e Economia</h1>
+    <p>Soluções profissionais em climatização evaporativa para galpões, indústrias, comércios e grandes ambientes.</p>
+    <a href="#calculadora" class="cta">Calcular Vazão Agora</a>
+  </div>
+  <div class="mock">Imagem Industrial / Produto</div>
+</section>
+
+<!-- =========================
+     SOBRE
+========================= -->
+<section id="sobre" class="sobre">
+  <h2>Sobre a Empresa</h2>
+  <p>Somos especialistas em climatização evaporativa industrial, oferecendo soluções eficientes, econômicas e sustentáveis para ambientes de grande porte.</p>
+
+  <div class="diferenciais">
+    <div class="dif">✔ Economia de energia</div>
+    <div class="dif">✔ Alta vazão</div>
+    <div class="dif">✔ Solução sustentável</div>
+    <div class="dif">✔ Projeto personalizado</div>
+  </div>
+</section>
+
+<!-- =========================
+     MODELOS
+========================= -->
+<section id="modelos">
+  <h2 style="text-align:center;color:var(--azul-base)">Modelos Disponíveis</h2>
+  <div class="modelos">
+
+    <div class="card">
+      <h3>CP25</h3>
+      <p><strong>Até 25.000 m³/h</strong></p>
+      <ul>
+        <li>Alta eficiência</li>
+        <li>Baixo consumo</li>
+        <li>Instalação simplificada</li>
+      </ul>
+      <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank">Solicitar Orçamento</a>
+    </div>
+
+    <div class="card">
+      <h3>CP40</h3>
+      <p><strong>Até 40.000 m³/h</strong></p>
+      <ul>
+        <li>Alto rendimento</li>
+        <li>Excelente custo-benefício</li>
+        <li>Climatização uniforme</li>
+      </ul>
+      <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank">Solicitar Orçamento</a>
+    </div>
+
+    <div class="card">
+      <h3>CP66</h3>
+      <p><strong>Até 66.000 m³/h</strong></p>
+      <ul>
+        <li>Máxima vazão</li>
+        <li>Alta performance</li>
+        <li>Ideal para grandes áreas</li>
+      </ul>
+      <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank">Solicitar Orçamento</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================
+     CALCULADORA
+========================= -->
+<section id="calculadora" class="calc">
+  <h2>Calculadora Inteligente de Vazão</h2>
+
+  <div class="form-grid">
+    <div class="campo">
+      <label>Comprimento (m)</label>
+      <input type="number" id="c" min="0" placeholder="Ex: 20">
+    </div>
+    <div class="campo">
+      <label>Largura (m)</label>
+      <input type="number" id="l" min="0" placeholder="Ex: 15">
+    </div>
+    <div class="campo">
+      <label>Altura (m)</label>
+      <input type="number" id="a" min="0" placeholder="Ex: 5">
+    </div>
+  </div>
+
+  <div class="resultado" id="res"></div>
+</section>
+
+<!-- =========================
+     CTA FINAL
+========================= -->
+<section id="contato" class="cta-final">
+  <h2>Solicite um Projeto Personalizado</h2>
+  <p>Fale agora com um especialista.</p>
+  <a href="https://wa.me/55SEUNUMEROAQUI" target="_blank">Chamar no WhatsApp</a>
+</section>
+
+<!-- =========================
+     SCRIPT
+========================= -->
+<script>
+const c = document.getElementById("c");
+const l = document.getElementById("l");
+const a = document.getElementById("a");
+const res = document.getElementById("res");
+
+[c,l,a].forEach(el => el.addEventListener("input", calcular));
+
+function calcular(){
+  const C = parseFloat(c.value);
+  const L = parseFloat(l.value);
+  const A = parseFloat(a.value);
+
+  if(!C || !L || !A){ res.style.display="none"; return; }
+  if(C<=0||L<=0||A<=0){ return; }
+
+  const volume = Math.round(C*L*A);
+  const vazao = Math.round(volume*80);
+
+  let modelo="Projeto Personalizado";
+  if(vazao<=25000) modelo="CP25";
+  else if(vazao<=40000) modelo="CP40";
+  else if(vazao<=66000) modelo="CP66";
+
+  const msg = encodeURIComponent(`Olá, fiz a simulação no site. Meu ambiente precisa de ${vazao} m³/h. Gostaria de um orçamento do modelo ${modelo}.`);
+
+  res.innerHTML = `
+    <p>📌 Volume: <strong>${volume} m³</strong></p>
+    <p>📌 Vazão necessária: <strong>${vazao} m³/h</strong></p>
+    <div class="modelo">${modelo}</div>
+    <a class="whats" target="_blank" href="https://wa.me/55SEUNUMEROAQUI?text=${msg}">Solicitar Orçamento</a>
+  `;
+  res.style.display="block";
+}
+</script>
+
+</body>
+  </html>
